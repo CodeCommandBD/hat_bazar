@@ -1,0 +1,25 @@
+'use client'
+
+import { Loader2 } from "lucide-react"
+import Logo from "./Logo"
+import { motion } from "framer-motion"
+
+const Loading = () => {
+  return (
+    <div className="fixed min-h-screen w-full bg-black left-0 top-0 flex items-center justify-center">
+    <div className="flex flex-col justify-center items-center gap-1">
+    <Logo></Logo>
+    <motion.div
+        animate={{scale:[1,1.1,1]}}
+        transition={{repeat: Infinity, duration: 1.5}}
+        className="flex items-center space-x-2 text-purple-700"
+    >
+        <Loader2 className="animate-spin"></Loader2>
+        <span className="font-semibold tracking-wide">HatBazar is Loading....</span>
+    </motion.div>
+    </div>
+    </div>
+  )
+}
+
+export default Loading
